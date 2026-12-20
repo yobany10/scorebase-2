@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import './Home.css'
 
-const headlineWords = ['scorekeep', 'take notes', 'lookup verses', 'store quizzes', 'view quizzing stats', 'have fun']
+const headlineWords = ['scorekeep', 'take notes', 'lookup verses', 'store quizzes', 'have fun']
 
 const Home = () => {
     const [wordIndex, setWordIndex] = useState(0)
@@ -59,7 +59,7 @@ const Home = () => {
                             <span className='typewriter-cursor' aria-hidden='true' />
                         </span>
                     </h1>
-                    <h1 id='full-page-banner-text-small'>Get started now with all the tools you need. It's easy!</h1>
+                    <h1 id='full-page-banner-text-small'>Start scorekeeping now with the 2027 material!</h1>
                 </div>
                 <Link to='/scorekeeping' id='full-page-banner-button-container'><button className='primary-button' id='full-page-banner-button'>Get Started</button></Link>
             </div>
