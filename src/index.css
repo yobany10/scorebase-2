@@ -61,12 +61,13 @@ body {
 .primary-button {
         background-color: var(--custom-black);
   color: white;
-  border: none;
+        border: 2px solid var(--custom-black);
   border-radius: 5px;
         padding: 8px 24px;
 }
 .primary-button:hover {
         background-color: var(--blue);
+        border-color: var(--blue);
 }
 
 .secondary-button {

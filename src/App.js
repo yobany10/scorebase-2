@@ -8,7 +8,6 @@ import NamePrompt from './Profile/NamePrompt'
 import Profile from './Profile/Profile'
 import ProfileRoute from './Profile/ProfileRoute'
 import Dashboard from './components/Dashboard'
-import QuizzerStats from './components/QuizzerStats'
 import QuizBuzzer from './components/QuizBuzzer'
 import ViewQuiz from './components/ViewQuiz'
 import { Navigate, Routes, Route, useLocation } from 'react-router-dom'
@@ -34,7 +33,6 @@ const App = () => {
             <Route path='/scorekeeping' element={<ProfileRoute><Scorekeeper/></ProfileRoute>} />
             <Route path='/viewquiz/:id' element={<ProfileRoute><ViewQuiz/></ProfileRoute>} />
             <Route path='/dashboard' element={<ProfileRoute><Dashboard/></ProfileRoute>} />
-            <Route path='/stats' element={<ProfileRoute><QuizzerStats/></ProfileRoute>} />
             <Route path='/buzz/:invite' element={<QuizBuzzer/>} />
             <Route path='*' element={<Navigate to='/' replace />} />
           </Routes>

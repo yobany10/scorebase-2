@@ -1,5 +1,7 @@
 // todo: add highest question to keep track of where zeros should start for table. Maybe that part of the table can be faded as well.
-import React, { useState, useEffect, useMemo, useRef } from 'react'
+import React, { useState, useEffect, useMemo, useRef, useContext } from 'react'
+import { UNSAFE_NavigationContext, useLocation } from 'react-router-dom'
+import Modal from 'react-bootstrap/Modal'
 import ToolBar from './ToolBar'
 import ScoreTable from './ScoreTable'
 import ScoreBar from './ScoreBar'
@@ -19,8 +21,15 @@ import { createQuiz, updateQuiz } from '../storage/scorebaseDb'
 import { calculateQuizzerValue as scoreQuizzerQuestion } from '../utils/quizScoring'
 
 const Scorekeeper = () => {
+    const { navigator } = useContext(UNSAFE_NavigationContext)
+    const location = useLocation()
     const [redBonusStart, setRedBonusStart] = useState(true)
     const [yellowBonusStart, setYellowBonusStart] = useState(true)
+    const [pendingLeave, setPendingLeave] = useState(null)
+    const savedQuizSnapshot = useRef(null)
+    const hasUnsavedChangesRef = useRef(false)
+    const unblockNavigationRef = useRef(null)
+    const [navigationBlockKey, setNavigationBlockKey] = useState(0)
     const [redName, setRedName] = useState('Red')
     const [yellowName, setYellowName] = useState('Yellow')
     const [red1Name, setRed1Name] = useState('R1')
@@ -82,6 +91,7 @@ const Scorekeeper = () => {
     }
 
     const handleNewQuiz = () => {
+        savedQuizSnapshot.current = null
         setRedBonusStart(true)
         setYellowBonusStart(true)
         setRedName('Red')
@@ -137,6 +147,22 @@ const Scorekeeper = () => {
         handleDivisionChange()
         setQuizId(null)
         resetQuizzerIndicators()
+    }
+
+    const requestNewQuiz = () => {
+        if (hasUnsavedChangesRef.current) {
+            setPendingLeave({ action: 'newQuiz' })
+            return
+        }
+        handleNewQuiz()
+    }
+
+    const requestClearQuiz = () => {
+        if (hasUnsavedChangesRef.current) {
+            setPendingLeave({ action: 'clearQuiz' })
+            return
+        }
+        handleClearQuiz()
     }
 
     useEffect(() => {
@@ -407,6 +433,91 @@ const Scorekeeper = () => {
             teamTotal += 10
         }
         return teamTotal
+    }
+
+    const createQuizData = () => ({
+        name: `${redName} vs ${yellowName}`,
+        redName,
+        yellowName,
+        quizTableData,
+        red1Name,
+        red2Name,
+        red3Name,
+        red4Name,
+        red5Name,
+        yellow1Name,
+        yellow2Name,
+        yellow3Name,
+        yellow4Name,
+        yellow5Name,
+        red1Id,
+        red2Id,
+        red3Id,
+        red4Id,
+        red5Id,
+        yellow1Id,
+        yellow2Id,
+        yellow3Id,
+        yellow4Id,
+        yellow5Id,
+        quizzerIds: [red1Id, red2Id, red3Id, red4Id, red5Id, yellow1Id, yellow2Id, yellow3Id, yellow4Id, yellow5Id],
+        activeRedQuizzers,
+        activeYellowQuizzers,
+        rScore: calculateTeamScore(question, 'red', true),
+        yScore: calculateTeamScore(question, 'yellow', true),
+        division,
+        notes,
+        searchList
+    })
+
+    const currentQuizSnapshot = JSON.stringify(createQuizData())
+    const hasUnsavedChanges = !showSetupModal && savedQuizSnapshot.current !== null && currentQuizSnapshot !== savedQuizSnapshot.current
+    hasUnsavedChangesRef.current = hasUnsavedChanges
+
+    useEffect(() => {
+        if (showSetupModal) {
+            savedQuizSnapshot.current = null
+        } else if (savedQuizSnapshot.current === null) {
+            savedQuizSnapshot.current = currentQuizSnapshot
+        }
+    }, [currentQuizSnapshot, showSetupModal])
+
+    useEffect(() => {
+        if (!hasUnsavedChanges || typeof navigator.block !== 'function') {
+            return undefined
+        }
+
+        const unblock = navigator.block((transition) => {
+            if (transition.location.pathname === location.pathname) {
+                unblock()
+                unblockNavigationRef.current = null
+                transition.retry()
+                setNavigationBlockKey(key => key + 1)
+                return
+            }
+            setPendingLeave({ transition })
+        })
+        unblockNavigationRef.current = unblock
+
+        return () => {
+            unblock()
+            if (unblockNavigationRef.current === unblock) {
+                unblockNavigationRef.current = null
+            }
+        }
+    }, [hasUnsavedChanges, location.pathname, navigationBlockKey, navigator])
+
+    const confirmLeaveQuiz = () => {
+        if (pendingLeave?.transition) {
+            unblockNavigationRef.current?.()
+            unblockNavigationRef.current = null
+            pendingLeave.transition.retry()
+        } else if (pendingLeave?.action === 'newQuiz') {
+            handleNewQuiz()
+        } else if (pendingLeave?.action === 'clearQuiz') {
+            handleClearQuiz()
+        }
+        setPendingLeave(null)
     }
 
     const handleCheckboxChange = (event) => {
@@ -690,40 +801,8 @@ const Scorekeeper = () => {
 
     const handleSaveQuiz = async () => {
         setIsSaving(true)
-        const quiz = {
-            name: `${redName} vs ${yellowName}`,
-            redName,
-            yellowName,
-            quizTableData,
-            red1Name,
-            red2Name,
-            red3Name,
-            red4Name,
-            red5Name,
-            yellow1Name,
-            yellow2Name,
-            yellow3Name,
-            yellow4Name,
-            yellow5Name,
-            red1Id,
-            red2Id,
-            red3Id,
-            red4Id,
-            red5Id,
-            yellow1Id,
-            yellow2Id,
-            yellow3Id,
-            yellow4Id,
-            yellow5Id,
-            quizzerIds: [red1Id, red2Id, red3Id, red4Id, red5Id, yellow1Id, yellow2Id, yellow3Id, yellow4Id, yellow5Id],
-            activeRedQuizzers,
-            activeYellowQuizzers,
-            rScore: calculateTeamScore(question, 'red', true),
-            yScore: calculateTeamScore(question, 'yellow', true),
-            division,
-            notes,
-            searchList
-        }
+        const quiz = createQuizData()
+        const quizSnapshot = JSON.stringify(quiz)
 
         try {
             const savedQuiz = isSaved
@@ -732,6 +811,7 @@ const Scorekeeper = () => {
 
             setIsSaved(true)
             setQuizId(savedQuiz.id)
+            savedQuizSnapshot.current = quizSnapshot
             toast.success('Your quiz has been saved.', toastOptions)
         } catch (error) {
             console.log(error)
@@ -752,9 +832,19 @@ const Scorekeeper = () => {
     return (
         <ActiveLineupContext.Provider value={{activeRedQuizzers, setActiveRedQuizzers, activeYellowQuizzers, setActiveYellowQuizzers, teamConfirmed, setTeamConfirmed}}>
         <div className='scorekeep-container'>
+            <Modal show={Boolean(pendingLeave)} centered backdrop='static' keyboard={false}>
+                <Modal.Header>
+                    <Modal.Title>Unsaved quiz</Modal.Title>
+                </Modal.Header>
+                <Modal.Body>Are you sure you want to leave this quiz without saving?</Modal.Body>
+                <Modal.Footer>
+                    <button type='button' className='secondary-button' onClick={() => setPendingLeave(null)}>No</button>
+                    <button type='button' className='primary-button' onClick={confirmLeaveQuiz}>Yes</button>
+                </Modal.Footer>
+            </Modal>
             <ScoresheetSetupModal {...rosterProps} showSetupModal={showSetupModal} setShowSetupModal={setShowSetupModal} division={division} setDivision={setDivision} />
             {!showSetupModal && <>
-            <ToolBar division={division} setDivision={setDivision} isSaving={isSaving} handleNewQuiz={handleNewQuiz} handleClearQuiz={handleClearQuiz} handleSaveQuiz={handleSaveQuiz} buzzerStatus={buzzer.status} enableBuzzer={buzzer.enable} stopBuzzer={buzzer.stop} redName={redName} setRedName={setRedName} yellowName={yellowName} setYellowName={setYellowName} red1Name={red1Name} setRed1Name={setRed1Name} red2Name={red2Name} setRed2Name={setRed2Name} red3Name={red3Name} setRed3Name={setRed3Name} red4Name={red4Name} setRed4Name={setRed4Name} red5Name={red5Name} setRed5Name={setRed5Name} yellow1Name={yellow1Name} setYellow1Name={setYellow1Name} yellow2Name={yellow2Name} setYellow2Name={setYellow2Name} yellow3Name={yellow3Name} setYellow3Name={setYellow3Name} yellow4Name={yellow4Name} setYellow4Name={setYellow4Name} yellow5Name={yellow5Name} setYellow5Name={setYellow5Name} red1Id={red1Id} setRed1Id={setRed1Id} red2Id={red2Id} setRed2Id={setRed2Id} red3Id={red3Id} setRed3Id={setRed3Id} red4Id={red4Id} setRed4Id={setRed4Id} red5Id={red5Id} setRed5Id={setRed5Id} yellow1Id={yellow1Id} setYellow1Id={setYellow1Id} yellow2Id={yellow2Id} setYellow2Id={setYellow2Id} yellow3Id={yellow3Id} setYellow3Id={setYellow3Id} yellow4Id={yellow4Id} setYellow4Id={setYellow4Id} yellow5Id={yellow5Id} setYellow5Id={setYellow5Id} />
+            <ToolBar division={division} setDivision={setDivision} isSaving={isSaving} handleNewQuiz={requestNewQuiz} handleClearQuiz={requestClearQuiz} handleSaveQuiz={handleSaveQuiz} buzzerStatus={buzzer.status} enableBuzzer={buzzer.enable} stopBuzzer={buzzer.stop} redName={redName} setRedName={setRedName} yellowName={yellowName} setYellowName={setYellowName} red1Name={red1Name} setRed1Name={setRed1Name} red2Name={red2Name} setRed2Name={setRed2Name} red3Name={red3Name} setRed3Name={setRed3Name} red4Name={red4Name} setRed4Name={setRed4Name} red5Name={red5Name} setRed5Name={setRed5Name} yellow1Name={yellow1Name} setYellow1Name={setYellow1Name} yellow2Name={yellow2Name} setYellow2Name={setYellow2Name} yellow3Name={yellow3Name} setYellow3Name={setYellow3Name} yellow4Name={yellow4Name} setYellow4Name={setYellow4Name} yellow5Name={yellow5Name} setYellow5Name={setYellow5Name} red1Id={red1Id} setRed1Id={setRed1Id} red2Id={red2Id} setRed2Id={setRed2Id} red3Id={red3Id} setRed3Id={setRed3Id} red4Id={red4Id} setRed4Id={setRed4Id} red5Id={red5Id} setRed5Id={setRed5Id} yellow1Id={yellow1Id} setYellow1Id={setYellow1Id} yellow2Id={yellow2Id} setYellow2Id={setYellow2Id} yellow3Id={setYellow3Id} setYellow3Id={setYellow3Id} yellow4Id={setYellow4Id} setYellow4Id={setYellow4Id} yellow5Id={yellow5Id} setYellow5Id={setYellow5Id} />
             <QuizBuzzerHost buzzer={buzzer} />
             <div className='scorekeep-div'>
                 <div className='scoresheet-div'>

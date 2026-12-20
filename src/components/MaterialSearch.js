@@ -1,10 +1,17 @@
 import React, { useState, useEffect } from 'react'
 import {CgSearch} from 'react-icons/cg'
 import './MaterialSearch.css'
-import { experienced2024 } from '../data/2024/experienced2024'
-import { intermediate2024 } from '../data/2024/intermediate2024'
-import { junior2024 } from '../data/2024/junior2024'
-import { beginner2024 } from '../data/2024/beginner2024'
+import { experienced2027 } from '../data/2027/experienced2027'
+import { intermediate2027 } from '../data/2027/intermediate2027'
+import { junior2027 } from '../data/2027/junior2027'
+import { beginner2027 } from '../data/2027/beginner2027'
+
+const materialsByDivision = {
+  Experienced: experienced2027,
+  Intermediate: intermediate2027,
+  Junior: junior2027,
+  Beginner: beginner2027,
+}
 
 const MaterialSearch = (props) => {
   const [results, setResults] = useState([])
@@ -14,11 +21,6 @@ const MaterialSearch = (props) => {
 Write templates that can be filled in with 1,2,3,4 time words to generate practice questions.
 Maybe write other templates that can be filled for other types of questions.
 */
-
-const experiencedMaterial = experienced2024;
-const intermediateMaterial = intermediate2024;
-const juniorMaterial = junior2024;
-const beginnerMaterial = beginner2024;
 
 // const seniorMaterial = [
 //     {
@@ -3110,10 +3112,7 @@ const handleSearch = () => {
   let query = props.searchList.length > 0 ? props.searchList[props.question - 1] : ''
   let resultsHolder = []
   setResults(resultsHolder)
-  let material = props.division === 'Experienced' ?
-    experiencedMaterial : props.division === 'Intermediate' ?
-    intermediateMaterial : props.division === 'Junior' ?
-    juniorMaterial : beginnerMaterial;
+  let material = materialsByDivision[props.division] || materialsByDivision.Beginner
   if (query.length <= 1) {
     return
   }
