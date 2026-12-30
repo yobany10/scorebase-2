@@ -90,6 +90,9 @@
 @media (max-width: 900px) {
     .scorekeep-container {
         --scorekeep-mobile-control-height: 38px;
+        --scorekeep-mobile-sticky-top-space: 0.5rem;
+        --scorekeep-mobile-sticky-gap: 0.5rem;
+        --scorekeep-mobile-sticky-fade: 1.25rem;
     }
 
     .scorekeep-mobile-nav {
@@ -173,10 +176,29 @@
     .scorekeep-div[data-mobile-view] .questionbar-div {
         position: -webkit-sticky;
         position: sticky;
-        top: 0;
+        top: var(--scorekeep-mobile-sticky-top-space);
         z-index: 110;
         order: 1;
         margin: 0;
+    }
+
+    .scorekeep-div[data-mobile-view] .questionbar-div::before {
+        content: '';
+        position: absolute;
+        top: calc(0px - var(--scorekeep-mobile-sticky-top-space));
+        right: calc(50% - 50vw);
+        bottom: calc(0px - var(--scorekeep-mobile-sticky-fade));
+        left: calc(50% - 50vw);
+        z-index: -1;
+        pointer-events: none;
+        background: linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0.98) 0,
+            rgba(255, 255, 255, 0.96) calc(100% - var(--scorekeep-mobile-sticky-fade)),
+            rgba(255, 255, 255, 0) 100%
+        );
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
     }
 
     .scorekeep-div[data-mobile-view] .scorebar-div {

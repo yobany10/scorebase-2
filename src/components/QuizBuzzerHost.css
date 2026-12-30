@@ -23,6 +23,10 @@
   justify-content: flex-start;
 }
 
+.buzzer-host-connecting .buzzer-stop-button {
+  margin-left: auto;
+}
+
 .buzzer-host-heading {
   display: flex;
   align-items: center;
@@ -225,6 +229,12 @@
 
   .buzzer-host-roster {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .buzzer-host {
+    border-left: 0;
   }
 }
 

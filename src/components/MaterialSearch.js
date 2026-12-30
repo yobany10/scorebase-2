@@ -3248,11 +3248,13 @@ const handleSearch = () => {
 
     return (
         <div className='material-search'>
-          <h1 className='material-search-title'><CgSearch/> Search</h1>
+          <div className='material-search-controls'>
+            <h1 className='material-search-title'><CgSearch/> Search</h1>
             <form className='material-search-form' autoComplete='off' onSubmit={(event) => event.preventDefault()}>
               {props.searchList.length > 0 && <input className='material-search-input' type='text' disabled={props.viewOnly ? true : false} value={props.searchList[props.question - 1]} onChange={handleSearchListUpdate}></input>}
             </form>
-          <p className='material-search-result-count'>results: {results.length}</p>
+            <p className='material-search-result-count'>results: {results.length}</p>
+          </div>
           {isReference && results.map((item, index) => {
             return <div className='material-search-result' key={index}>
                       <p className='material-search-result-ref'>{`${item.book} ${item.chapter}:${item.verse}`}</p>
