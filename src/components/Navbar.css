@@ -34,6 +34,27 @@
     justify-self: end;
 }
 
+.navbar-menu-button {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    background-color: transparent;
+    color: var(--custom-black);
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.navbar-menu-button:focus-visible,
+.navbar-brand-link:focus-visible,
+.navbar-link:focus-visible {
+    outline: 2px solid #2563EB;
+    outline-offset: 3px;
+}
+
 .navbar-link {
     align-self: center;
     margin: 0 0 0 0;
@@ -79,21 +100,40 @@
 }
 
 @media (max-width: 650px) {
+    .navbar-div.navbar-div-open {
+        position: relative;
+        z-index: 150;
+        box-shadow: 0 12px 28px rgba(22, 22, 22, 0.18);
+    }
+
     .navbar-div-content {
         display: flex;
         flex-wrap: wrap;
-        gap: 0.75rem;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0;
+    }
+
+    .navbar-menu-button {
+        display: inline-flex;
     }
 
     .navbar-links-container {
+        display: none;
+        flex-basis: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 0.25rem 0 0.5rem;
+    }
+
+    .navbar-links-container.is-open {
         display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        gap: 0.5rem 1rem;
-        width: 100%;
     }
 
     .navbar-link {
+        width: 100%;
+        padding: 0.75rem 0;
         white-space: nowrap;
     }
 }

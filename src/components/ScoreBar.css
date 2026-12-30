@@ -175,3 +175,92 @@
     background-color: rgb(236, 240, 244);
     border-radius: 3px;
 }
+
+@media (max-width: 900px) {
+    .scorebar-div {
+        column-gap: 0.75rem;
+        padding: 0.75rem;
+    }
+
+    .scorebar-r-score,
+    .scorebar-y-score {
+        padding: 0 0.75rem;
+        font-size: 23px;
+        line-height: 1.2;
+    }
+
+    .scorebar-r-name,
+    .scorebar-y-name {
+        font-size: 23px;
+        line-height: 1.2;
+    }
+
+    .scorebar-r-actions .dropdown-toggle,
+    .scorebar-y-actions .dropdown-toggle {
+        height: var(--scorekeep-mobile-control-height);
+        min-height: var(--scorekeep-mobile-control-height);
+        padding: 0.3rem 0.35rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .scorebar-div {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.4rem;
+        padding: 0.6rem;
+        margin: 0;
+        grid-template-areas:
+        'rInfo'
+        'rActions'
+        'yInfo'
+        'yActions';
+    }
+
+    .scorebar-r-info-div,
+    .scorebar-y-info-div {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: center;
+    }
+
+    .scorebar-y-info-div {
+        margin-top: 0.2rem;
+    }
+
+    .scorebar-r-score,
+    .scorebar-y-score {
+        min-width: 56px;
+        padding: 0 0.6rem;
+        font-size: 20px;
+        line-height: 1.15;
+    }
+
+    .scorebar-r-name,
+    .scorebar-y-name {
+        min-width: 0;
+        overflow: hidden;
+        font-size: 18px;
+        line-height: 1.15;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .scorebar-r-actions,
+    .scorebar-y-actions {
+        grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+    }
+
+    .scorebar-div button {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 430px) {
+    .scorebar-quizzer-name {
+        display: none;
+    }
+
+    .scorebar-dropdown-icon {
+        font-size: 0.65em;
+    }
+}

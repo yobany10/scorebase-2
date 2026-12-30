@@ -1,3 +1,7 @@
+.toolbar-mobile-toggle {
+    display: none;
+}
+
 #toolbar-div {
     display: flex;
     flex-wrap: wrap;
@@ -45,4 +49,90 @@
     margin: 0 0 0 0;
     padding: 3px 1rem;
     user-select: none;
+}
+
+@media (max-width: 900px) {
+    .toolbar-shell {
+        position: relative;
+        z-index: 140;
+        width: calc(100% - 1.5rem);
+        max-width: 1400px;
+        margin: 0 auto 0.75rem;
+    }
+
+    .toolbar-mobile-toggle {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 0.6rem;
+        width: 100%;
+        min-height: 44px;
+        padding: 0.55rem 0.75rem;
+        color: var(--custom-black);
+        background-color: white;
+        border: 1px solid #d7dde3;
+        border-radius: 6px;
+        box-shadow: 0 3px 10px rgba(22, 22, 22, 0.08);
+        font-weight: 600;
+        text-align: left;
+    }
+
+    .toolbar-mobile-toggle:hover,
+    .toolbar-mobile-toggle:focus-visible {
+        border-color: #2563EB;
+        outline: 0;
+    }
+
+    .toolbar-mobile-toggle-chevron {
+        transition: transform 160ms ease;
+    }
+
+    .toolbar-shell-open .toolbar-mobile-toggle-chevron {
+        transform: rotate(180deg);
+    }
+
+    #toolbar-div {
+        position: absolute;
+        top: calc(100% + 0.35rem);
+        left: 0;
+        right: 0;
+        display: none;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.5rem;
+        max-width: none;
+        margin: 0;
+        padding: 0.5rem;
+        background-color: white;
+        border: 1px solid #d7dde3;
+        border-radius: 6px;
+        box-shadow: 0 12px 28px rgba(22, 22, 22, 0.18);
+    }
+
+    .toolbar-shell-open #toolbar-div {
+        display: grid;
+    }
+
+    #toolbar-div .toolbar-button {
+        min-width: 0;
+        min-height: 42px;
+        padding: 0.4rem 0.5rem;
+        color: #434e4e;
+        background-color: white;
+        border: 1px solid #ced4da;
+    }
+
+    #toolbar-div > .toolbar-button:last-child {
+        grid-column: 1 / -1;
+    }
+
+    #toolbar-div .toolbar-badge {
+        grid-column: 1 / -1;
+        justify-self: start;
+    }
+}
+
+@media (max-width: 600px) {
+    .toolbar-shell {
+        width: calc(100% - 1rem);
+    }
 }

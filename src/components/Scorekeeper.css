@@ -3,6 +3,10 @@
     min-height: 100vh;
 }
 
+.scorekeep-mobile-nav {
+    display: none;
+}
+
 .scorekeep-div {
     display: grid;
     max-width: 1400px;
@@ -81,4 +85,136 @@
 .scoresheet-tools-view-only .questionbar-button:focus {
     background-color: var(--blue);
     border-color: var(--blue);
+}
+
+@media (max-width: 900px) {
+    .scorekeep-container {
+        --scorekeep-mobile-control-height: 38px;
+    }
+
+    .scorekeep-mobile-nav {
+        position: fixed;
+        right: 0;
+        bottom: calc(0.75rem + env(safe-area-inset-bottom));
+        left: 0;
+        z-index: 130;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.25rem;
+        width: calc(100% - 1.5rem);
+        max-width: 420px;
+        margin: 0 auto;
+        padding: 0.35rem;
+        background-color: white;
+        border: 1px solid #d7dde3;
+        border-radius: 8px;
+        box-shadow: 0 14px 34px rgba(18, 41, 82, 0.24), 0 4px 10px rgba(22, 22, 22, 0.14);
+    }
+
+    .scorekeep-mobile-nav button {
+        min-width: 0;
+        min-height: 40px;
+        padding: 0.4rem 0.5rem;
+        color: #49535c;
+        background-color: transparent;
+        border: 0;
+        border-radius: 4px;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .scorekeep-mobile-nav button.is-active {
+        color: white;
+        background-color: var(--custom-black);
+    }
+
+    .scorekeep-mobile-nav button:focus-visible {
+        outline: 2px solid #2563EB;
+        outline-offset: 2px;
+    }
+
+    .scorekeep-div {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+        'scoresheet'
+        'tools';
+        padding-right: 0.75rem;
+        padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+        padding-left: 0.75rem;
+    }
+
+    .scoresheet-div,
+    .scoresheet-tools,
+    .scoresheet-tools-view-only {
+        position: static;
+        min-width: 0;
+    }
+
+    .scorekeep-div[data-mobile-view] {
+        grid-template-areas: none;
+        gap: 0.75rem;
+    }
+
+    .scorekeep-div[data-mobile-view] > .scoresheet-div,
+    .scorekeep-div[data-mobile-view] > .scoresheet-tools {
+        display: contents;
+    }
+
+    .scorekeep-div[data-mobile-view] .questionbar-div,
+    .scorekeep-div[data-mobile-view] .scorebar-div,
+    .scorekeep-div[data-mobile-view] .scoretable-div,
+    .scorekeep-div[data-mobile-view] .timebar-div,
+    .scorekeep-div[data-mobile-view] .notes-container,
+    .scorekeep-div[data-mobile-view] .material-search {
+        grid-area: auto;
+        min-width: 0;
+    }
+
+    .scorekeep-div[data-mobile-view] .questionbar-div {
+        position: -webkit-sticky;
+        position: sticky;
+        top: 0;
+        z-index: 110;
+        order: 1;
+        margin: 0;
+    }
+
+    .scorekeep-div[data-mobile-view] .scorebar-div {
+        order: 2;
+    }
+
+    .scorekeep-div[data-mobile-view] .timebar-div {
+        order: 3;
+    }
+
+    .scorekeep-div[data-mobile-view] .scoretable-div {
+        order: 4;
+    }
+
+    .scorekeep-div[data-mobile-view] .notes-container {
+        order: 5;
+    }
+
+    .scorekeep-div[data-mobile-view] .material-search {
+        order: 6;
+    }
+
+    .scorekeep-div[data-mobile-view='scoring'] .notes-container,
+    .scorekeep-div[data-mobile-view='scoring'] .material-search,
+    .scorekeep-div[data-mobile-view='tools'] .scorebar-div,
+    .scorekeep-div[data-mobile-view='tools'] .scoretable-div,
+    .scorekeep-div[data-mobile-view='tools'] .timebar-div {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .scorekeep-mobile-nav {
+        width: calc(100% - 1rem);
+    }
+
+    .scorekeep-div {
+        padding-right: 0.5rem;
+        padding-left: 0.5rem;
+    }
 }

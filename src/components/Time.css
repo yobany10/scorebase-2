@@ -27,16 +27,58 @@
     padding: 0 0 0 0;
 }
 
-.timebar-div button {
+.scoresheet-tools .timebar-div button {
     grid-area: timebarButtons;
     align-self: start;
+    color: #272727;
+    background-color: #eaeaea;
+    border: 0;
+    padding-top: calc(0.25rem + 1px);
+    padding-bottom: calc(0.25rem + 1px);
     font-size: 14px;
 }
 
-.timebar-btn:hover {
-    background: lightslategray;
+.scoresheet-tools .timebar-div button:hover,
+.scoresheet-tools .timebar-div button:focus,
+.scoresheet-tools .timebar-div button:focus-visible,
+.scoresheet-tools .timebar-div button:active {
+    color: #272727;
+    background-color: #c4c4c4;
+    border: 0;
 }
 
-.timebar-btn:focus {
-    background: orangered;
+@media (max-width: 600px) {
+    .timebar-div {
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.65rem 0.75rem;
+        grid-template-areas:
+        'timebarTitle timebarButtons'
+        'timeProgressBar timeProgressBar';
+    }
+
+    .timebar-time-title {
+        align-self: center;
+        font-size: 20px;
+        white-space: nowrap;
+    }
+
+    .timebar-div > .btn-group {
+        grid-area: timebarButtons;
+        width: 100%;
+    }
+
+    .timebar-div .btn-group button {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+}
+
+@media (max-width: 900px) {
+    .scoresheet-tools .timebar-div .btn-group button {
+        height: var(--scorekeep-mobile-control-height);
+        min-height: var(--scorekeep-mobile-control-height);
+        padding: 0 0.35rem;
+    }
 }

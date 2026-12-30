@@ -1,11 +1,12 @@
 import React from 'react'
+import { FaChevronLeft, FaChevronRight } from 'react-icons/fa'
 import './QuestionBar.css'
 
 const QuestionBar = props => {
 
     return (
         <div className='questionbar-div'>
-            <button className='questionbar-button' type='button' onClick={(e) => {
+            <button className='questionbar-button' type='button' aria-label='Previous question' onClick={(e) => {
                 e.stopPropagation()
                 props.setIsShownR1(false)
                 props.setIsShownR2(false)
@@ -19,9 +20,9 @@ const QuestionBar = props => {
                 props.setIsShownY5(false)
                 props.handleQuestionChange('minus')}
             }
-            >&lt;</button>
+            ><FaChevronLeft aria-hidden='true' /></button>
             <p className='questionbar-count'>Question: {props.question}</p>
-            <button className='questionbar-button' type='button' onClick={(e) => {
+            <button className='questionbar-button' type='button' aria-label='Next question' onClick={(e) => {
                 e.stopPropagation()
                 props.setIsShownR1(false)
                 props.setIsShownR2(false)
@@ -35,7 +36,7 @@ const QuestionBar = props => {
                 props.setIsShownY5(false)
                 props.handleQuestionChange('plus')}
             }
-            >&gt;</button>
+            ><FaChevronRight aria-hidden='true' /></button>
         </div>
     )
 }
