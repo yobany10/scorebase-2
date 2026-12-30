@@ -64,3 +64,45 @@ td {
     background-color: rgb(255, 140, 0);
     color: white;
 }
+
+@media (max-width: 900px) {
+    .scoretable-div {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        border: 1px solid #d7dde3;
+        overscroll-behavior-x: contain;
+        overscroll-behavior-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .scoretable {
+        min-width: 760px;
+        margin-bottom: 0;
+    }
+
+    .scoretable th,
+    .scoretable td {
+        min-width: 54px;
+        padding: 0.65rem 0.45rem;
+        font-size: 13px;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    .scoretable th:first-child,
+    .scoretable td:first-child {
+        position: -webkit-sticky;
+        position: sticky;
+        left: 0;
+        min-width: 72px;
+    }
+
+    .scoretable th:first-child {
+        z-index: 101;
+    }
+
+    .scoretable td:first-child {
+        z-index: 2;
+    }
+}

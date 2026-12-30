@@ -21,6 +21,10 @@ const App = () => {
   ReactGA.initialize(TRACKING_ID)
   const location = useLocation()
   const isPhoneBuzzer = location.pathname.startsWith('/buzz/')
+
+  React.useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+  }, [location.pathname])
   
   return (
       <div className='app'>

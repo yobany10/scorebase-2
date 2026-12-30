@@ -21,7 +21,7 @@
     justify-self: center;
     width: 100%;
     border: none;
-    border: 1px solid gainsboro;
+    border: 1px solid black;
     border-radius: 3px;
     padding: 0 5px;
     -webkit-text-fill-color: black;
@@ -58,4 +58,18 @@
 
 .material-search-result-highlight {
     background-color: rgb(255, 241, 138);
+}
+
+@media (max-width: 600px) {
+    .material-search {
+        max-height: 45vh;
+        padding: 0.65rem 0.75rem;
+        overscroll-behavior: contain;
+    }
+
+    .material-search-input {
+        min-height: 40px;
+        padding: 0.45rem 0.5rem;
+        font-size: 16px;
+    }
 }

@@ -42,7 +42,8 @@ const ScoreBar = props => {
 
     return (
       <span className='scorebar-quizzer-label'>
-        <strong>{teamCode}{seat + 1}</strong>{` ${firstName}${lastNameInitial}`.trimEnd()}
+        <strong>{teamCode}{seat + 1}</strong>
+        <span className='scorebar-quizzer-name'>{` ${firstName}${lastNameInitial}`.trimEnd()}</span>
       </span>
     )
   }

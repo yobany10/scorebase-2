@@ -26,10 +26,23 @@
 }
 
 .notes-text {
-    border: 1px solid gainsboro;
+    border: 1px solid black;
     border-radius: 3px;
     padding: 5px;
     width: 100%;
     -webkit-text-fill-color: black;
     opacity: 1; /* required on iOS */
+}
+
+@media (max-width: 600px) {
+    .notes-container {
+        padding: 0.65rem 0.75rem;
+    }
+
+    .notes-text {
+        min-height: 104px;
+        padding: 0.5rem;
+        font-size: 16px;
+        resize: vertical;
+    }
 }

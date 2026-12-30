@@ -3,11 +3,11 @@
     display: grid;
     grid-template-columns: 1fr 4fr 1fr;
     align-self: start;
-    background-color: var(--custom-black);
-    color: white;
+    background-color: #eaeaea;
+    color: #272727;
     padding: 5px;
     margin: 0.5rem 0 0 0;
-    box-shadow: 3px 3px 7px 3px rgba(0,0,0,0.1);
+    /* box-shadow: 3px 3px 7px 3px rgba(0,0,0,0.1); */
     border-radius: 5px;
     font-size: 24px;
     font-weight: bold;
@@ -29,10 +29,50 @@
     font-size: 18px;
     border: none;
     border-radius: 5px;
-    background-color: rgb(18, 41, 82);
-    color: white;
+    color: #272727;
 }
 
-.questionbar-button:hover {
-    background-color: #2563EB;
+.scoresheet-tools .questionbar-button,
+.scoresheet-tools-view-only .questionbar-button {
+    color: #272727;
+    background-color: #eaeaea;
+    border-color: #eaeaea;
+}
+
+.scoresheet-tools .questionbar-button:hover,
+.scoresheet-tools .questionbar-button:focus,
+.scoresheet-tools .questionbar-button:focus-visible,
+.scoresheet-tools-view-only .questionbar-button:hover,
+.scoresheet-tools-view-only .questionbar-button:focus,
+.scoresheet-tools-view-only .questionbar-button:focus-visible {
+    color: #272727;
+    background-color: #c4c4c4;
+    border-color: #c4c4c4;
+}
+
+.questionbar-button svg {
+    width: 0.85em;
+    height: 0.85em;
+}
+
+@media (max-width: 900px) {
+    .questionbar-div {
+        align-items: center;
+        height: var(--scorekeep-mobile-control-height);
+        min-height: var(--scorekeep-mobile-control-height);
+        padding: 0;
+    }
+
+    .questionbar-count {
+        font-size: 17px;
+        line-height: 1;
+    }
+
+    .scoresheet-tools .questionbar-button {
+        align-self: stretch;
+        height: 100%;
+        min-height: 0;
+        padding: 0 0.35rem;
+        font-size: 17px;
+    }
 }
