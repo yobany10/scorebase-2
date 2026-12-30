@@ -29,6 +29,15 @@ test('does not render a host panel while phone buzzers are idle', () => {
   expect(container).toBeEmptyDOMElement()
 })
 
+test('can stop phone buzzers while the host is connecting', () => {
+  const buzzer = createBuzzer({ status: 'connecting' })
+  render(<QuizBuzzerHost buzzer={buzzer} />)
+
+  userEvent.click(screen.getByRole('button', { name: 'Disconnect phone buzzers' }))
+
+  expect(buzzer.stop).toHaveBeenCalledTimes(1)
+})
+
 test('shows the share link, connected seats, and accepted winner', () => {
   const buzzer = createBuzzer({
     status: 'live',
@@ -53,8 +62,9 @@ test('shows the share link, connected seats, and accepted winner', () => {
 
   userEvent.click(screen.getByRole('button', { name: 'Reopen buzzing' }))
   userEvent.click(screen.getByRole('button', { name: 'Mute buzzer sound' }))
+  userEvent.click(screen.getByRole('button', { name: 'Disconnect phone buzzers' }))
 
   expect(buzzer.reopen).toHaveBeenCalledTimes(1)
   expect(buzzer.toggleSound).toHaveBeenCalledTimes(1)
-  expect(screen.queryByRole('button', { name: 'Stop phone buzzers' })).not.toBeInTheDocument()
+  expect(buzzer.stop).toHaveBeenCalledTimes(1)
 })

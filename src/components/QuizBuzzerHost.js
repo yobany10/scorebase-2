@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { QRCodeSVG } from 'qrcode.react'
-import { FaCopy, FaMobileAlt, FaRedo, FaVolumeMute, FaVolumeUp } from 'react-icons/fa'
+import { FaCopy, FaMobileAlt, FaPowerOff, FaRedo, FaVolumeMute, FaVolumeUp } from 'react-icons/fa'
 import './QuizBuzzerHost.css'
 
 const QuizBuzzerHost = ({ buzzer }) => {
@@ -42,6 +42,9 @@ const QuizBuzzerHost = ({ buzzer }) => {
       <section className='buzzer-host buzzer-host-connecting' aria-live='polite'>
         <FaMobileAlt aria-hidden='true' />
         <span>Creating a private buzzer room...</span>
+        <button type='button' className='buzzer-icon-button buzzer-stop-button' onClick={buzzer.stop} title='Disconnect phone buzzers' aria-label='Disconnect phone buzzers'>
+          <FaPowerOff />
+        </button>
       </section>
     )
   }
@@ -62,6 +65,9 @@ const QuizBuzzerHost = ({ buzzer }) => {
           </button>
           <button type='button' className='buzzer-icon-button' onClick={buzzer.reopen} title='Reopen buzzing' aria-label='Reopen buzzing'>
             <FaRedo />
+          </button>
+          <button type='button' className='buzzer-icon-button buzzer-stop-button' onClick={buzzer.stop} title='Disconnect phone buzzers' aria-label='Disconnect phone buzzers'>
+            <FaPowerOff />
           </button>
         </div>
       </div>
