@@ -20,6 +20,7 @@ const ScoreBar = props => {
     yellow4: { shown: props.isShownY4, setShown: props.setIsShownY4 },
     yellow5: { shown: props.isShownY5, setShown: props.setIsShownY5 }
   }
+  const hasOpenDropdown = Object.values(quizzerControls).some(control => control.shown)
 
   const quizzerNames = {
     red1: props.red1Name,
@@ -61,6 +62,8 @@ const ScoreBar = props => {
 
   const handleAnswerChange = (event, quizzer, answer) => {
     const currentAnswer = props.quizTableData[props.question - 1][quizzer][answer]
+    const team = quizzer.startsWith('red') ? 'red' : 'yellow'
+    props.onTeamAction?.(team)
 
     if ((answer === 'correct' || answer === 'error') && currentAnswer === false) {
       quizzerControls[quizzer].setShown(false)
@@ -110,7 +113,7 @@ const ScoreBar = props => {
   }
 
   return (
-    <div className='scorebar-div'>
+    <div className={`scorebar-div${hasOpenDropdown ? ' scorebar-div-dropdown-open' : ''}`}>
       <div className='scorebar-r-info-div'>
         <p className='scorebar-r-score'>{props.rScore}</p>
         <p className='scorebar-r-name'>{props.redName}</p>

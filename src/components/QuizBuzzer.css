@@ -24,10 +24,6 @@
   gap: 0.45rem;
 }
 
-.phone-buzzer-header > div > svg {
-  color: #f2c14e;
-}
-
 .phone-buzzer-status {
   font-size: 0.75rem;
 }
@@ -72,10 +68,31 @@
   overflow-wrap: anywhere;
 }
 
+.phone-buzzer-loading {
+  min-height: 96px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.65rem;
+  color: #5b6670;
+  font-weight: 600;
+}
+
+.phone-buzzer-loading svg {
+  font-size: 1.6rem;
+  animation: phone-buzzer-spin 0.9s linear infinite;
+}
+
 .phone-buzzer-seats {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.65rem;
+}
+
+@keyframes phone-buzzer-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .phone-seat-option {
@@ -203,5 +220,11 @@
 
   .phone-buzzer h1 {
     font-size: 1.65rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phone-buzzer-loading svg {
+    animation: none;
   }
 }

@@ -38,6 +38,25 @@ beforeEach(() => {
   jest.clearAllMocks()
 })
 
+test('shows a loading indicator until seats are available', () => {
+  useQuizBuzzerClient.mockReturnValue({
+    ...baseBuzzer,
+    status: 'connecting',
+    roster: []
+  })
+  renderBuzzer()
+
+  expect(screen.getByRole('status')).toHaveTextContent('Loading available seats...')
+  expect(screen.queryByRole('heading', { name: 'Choose your seat' })).not.toBeInTheDocument()
+})
+
+test('does not show an icon next to ScoreBase', () => {
+  useQuizBuzzerClient.mockReturnValue(baseBuzzer)
+  renderBuzzer()
+
+  expect(screen.getByText('ScoreBase').parentElement.querySelector('svg')).toBeNull()
+})
+
 test('lets a connected phone claim an available active seat', () => {
   useQuizBuzzerClient.mockReturnValue(baseBuzzer)
   renderBuzzer()

@@ -90,6 +90,19 @@ td {
         white-space: nowrap;
     }
 
+    .scorekeep-div[data-mobile-view='scoring'] .scoretable thead {
+        position: relative;
+        z-index: 116;
+    }
+
+    .scorekeep-div[data-mobile-view='scoring'] .scoretable th {
+        z-index: 116;
+    }
+
+    .scorekeep-div[data-mobile-view='scoring'] .scoretable th:first-child {
+        z-index: 117;
+    }
+
     .scoretable th:first-child,
     .scoretable td:first-child {
         position: -webkit-sticky;

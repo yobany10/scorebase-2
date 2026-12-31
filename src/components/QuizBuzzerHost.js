@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { QRCodeSVG } from 'qrcode.react'
 import { FaCopy, FaMobileAlt, FaPowerOff, FaRedo, FaVolumeMute, FaVolumeUp } from 'react-icons/fa'
+import { BUZZER_CONNECTION_ERROR_MESSAGE } from '../realtime/quizBuzzerErrors'
 import './QuizBuzzerHost.css'
 
 const QuizBuzzerHost = ({ buzzer }) => {
@@ -30,7 +31,7 @@ const QuizBuzzerHost = ({ buzzer }) => {
           <FaMobileAlt aria-hidden='true' />
           <div>
             <h2>Phone buzzers</h2>
-            <p>{buzzer.error || 'Unable to enable phone buzzers. Try again.'}</p>
+            <p>{BUZZER_CONNECTION_ERROR_MESSAGE}</p>
           </div>
         </div>
       </section>
@@ -107,7 +108,7 @@ const QuizBuzzerHost = ({ buzzer }) => {
           <strong>{winnerRosterItem.label} {winnerRosterItem.name}</strong> buzzed first. Resolve the scorebar action, then reopen buzzing when ready.
         </div>
       )}
-      {buzzer.error && <p className='buzzer-host-error' role='alert'>{buzzer.error}</p>}
+      {buzzer.error && <p className='buzzer-host-error' role='alert'>{BUZZER_CONNECTION_ERROR_MESSAGE}</p>}
     </section>
   )
 }

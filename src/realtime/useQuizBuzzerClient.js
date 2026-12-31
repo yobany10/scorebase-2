@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { parseQuizBuzzerInvite } from './quizBuzzerInvite'
+import { reportBuzzerConnectionError } from './quizBuzzerErrors'
 import { joinQuizBuzzerRoom } from './quizBuzzerRoom'
 
 const createId = prefix => `${prefix}-${Date.now()}-${window.crypto.randomUUID?.() || Math.random().toString(36).slice(2)}`
@@ -85,7 +86,7 @@ export const useQuizBuzzerClient = invite => {
           },
           onError: roomError => {
             if (cancelled) return
-            setError(roomError.message || 'The buzzer connection reported a problem.')
+            setError(reportBuzzerConnectionError('Unable to maintain the quiz buzzer connection.', roomError))
           }
         })
 
@@ -98,7 +99,7 @@ export const useQuizBuzzerClient = invite => {
       } catch (roomError) {
         if (!cancelled) {
           setStatus('error')
-          setError(roomError.message || 'Unable to connect to the quiz. Check with the host and try again.')
+          setError(reportBuzzerConnectionError('Unable to connect to the quiz buzzer.', roomError))
         }
       }
     }
@@ -120,17 +121,27 @@ export const useQuizBuzzerClient = invite => {
     requestIdRef.current = requestId
     setClaimPending(true)
     setError('')
-    await roomRef.current.claimSeat({ requestId, seat: nextSeat })
+    try {
+      await roomRef.current.claimSeat({ requestId, seat: nextSeat })
+    } catch (roomError) {
+      setClaimPending(false)
+      setError(reportBuzzerConnectionError('Unable to claim a quiz buzzer seat.', roomError))
+    }
   }
 
   const buzz = async () => {
     if (!roomRef.current || !seat || !round.roundId || round.isLocked || buzzPending) return
     setBuzzPending(true)
     setError('')
-    await roomRef.current.buzz({
-      buzzId: createId('buzz'),
-      roundId: round.roundId
-    })
+    try {
+      await roomRef.current.buzz({
+        buzzId: createId('buzz'),
+        roundId: round.roundId
+      })
+    } catch (roomError) {
+      setBuzzPending(false)
+      setError(reportBuzzerConnectionError('Unable to send the quiz buzz.', roomError))
+    }
   }
 
   return {

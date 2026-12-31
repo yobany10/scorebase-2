@@ -1,5 +1,5 @@
 import { useParams } from 'react-router-dom'
-import { FaBolt, FaCheckCircle, FaWifi } from 'react-icons/fa'
+import { FaBolt, FaCheckCircle, FaSpinner, FaWifi } from 'react-icons/fa'
 import { useQuizBuzzerClient } from '../realtime/useQuizBuzzerClient'
 import './QuizBuzzer.css'
 
@@ -9,6 +9,7 @@ const QuizBuzzer = () => {
   const selectedSeat = buzzer.roster.find(item => item.key === buzzer.seat)
   const hasWon = buzzer.seat && buzzer.round.winner === buzzer.seat
   const isReady = buzzer.status === 'ready' && !buzzer.round.isLocked && !buzzer.buzzPending
+  const isLoadingSeats = !buzzer.seat && buzzer.roster.length === 0 && ['connecting', 'ready'].includes(buzzer.status)
 
   const buttonLabel = (() => {
     if (buzzer.status === 'host-offline') return 'Host offline'
@@ -23,7 +24,6 @@ const QuizBuzzer = () => {
     <main className={`phone-buzzer ${selectedSeat ? `phone-buzzer-${selectedSeat.team}` : ''}`}>
       <header className='phone-buzzer-header'>
         <div>
-          <FaBolt aria-hidden='true' />
           <strong>ScoreBase</strong>
         </div>
         <span className={`phone-buzzer-status phone-buzzer-status-${buzzer.status}`}>
@@ -36,25 +36,34 @@ const QuizBuzzer = () => {
         {!buzzer.seat ? (
           <div className='phone-buzzer-join'>
             <p className='phone-buzzer-eyebrow'>Live quiz</p>
-            <h1>Choose your seat</h1>
-            <div className='phone-buzzer-seats'>
-              {buzzer.roster.map(item => {
-                const isClaimed = buzzer.claimedSeats.includes(item.key)
-                return (
-                  <button
-                    type='button'
-                    className={`phone-seat-option phone-seat-option-${item.team}`}
-                    disabled={isClaimed || buzzer.claimPending || buzzer.status !== 'ready'}
-                    key={item.key}
-                    onClick={() => buzzer.claimSeat(item.key)}
-                  >
-                    <strong>{item.label}</strong>
-                    <span>{item.name}</span>
-                    <small>{isClaimed ? 'Claimed' : buzzer.claimPending ? 'Joining...' : 'Available'}</small>
-                  </button>
-                )
-              })}
-            </div>
+            {isLoadingSeats ? (
+              <div className='phone-buzzer-loading' role='status'>
+                <FaSpinner aria-hidden='true' />
+                <span>Loading available seats...</span>
+              </div>
+            ) : (
+              <>
+                <h1>Choose your seat</h1>
+                <div className='phone-buzzer-seats'>
+                  {buzzer.roster.map(item => {
+                    const isClaimed = buzzer.claimedSeats.includes(item.key)
+                    return (
+                      <button
+                        type='button'
+                        className={`phone-seat-option phone-seat-option-${item.team}`}
+                        disabled={isClaimed || buzzer.claimPending || buzzer.status !== 'ready'}
+                        key={item.key}
+                        onClick={() => buzzer.claimSeat(item.key)}
+                      >
+                        <strong>{item.label}</strong>
+                        <span>{item.name}</span>
+                        <small>{isClaimed ? 'Claimed' : buzzer.claimPending ? 'Joining...' : 'Available'}</small>
+                      </button>
+                    )
+                  })}
+                </div>
+              </>
+            )}
           </div>
         ) : (
           <div className='phone-buzzer-control'>

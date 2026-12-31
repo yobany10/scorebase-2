@@ -50,12 +50,14 @@ const scoreBarProps = {
   handle30: jest.fn(),
   handleClear: jest.fn(),
   onActionResolved: jest.fn(),
+  onTeamAction: jest.fn(),
   setIsPending: jest.fn(),
   isPending: false
 }
 
-const TestScoreBar = () => {
-  const [isShownR1, setIsShownR1] = useState(true)
+const TestScoreBar = ({ shownQuizzer = 'red1' }) => {
+  const [isShownR1, setIsShownR1] = useState(shownQuizzer === 'red1')
+  const [isShownY1, setIsShownY1] = useState(shownQuizzer === 'yellow1')
   const ignoredSetter = () => undefined
   return <ScoreBar
     {...scoreBarProps}
@@ -69,8 +71,8 @@ const TestScoreBar = () => {
     setIsShownR4={ignoredSetter}
     isShownR5={false}
     setIsShownR5={ignoredSetter}
-    isShownY1={false}
-    setIsShownY1={ignoredSetter}
+    isShownY1={isShownY1}
+    setIsShownY1={setIsShownY1}
     isShownY2={false}
     setIsShownY2={ignoredSetter}
     isShownY3={false}
@@ -87,7 +89,10 @@ beforeEach(() => {
 })
 
 test('reopens phone buzzing after the host resolves a correct or error action', () => {
-  render(<TestScoreBar />)
+  const { container } = render(<TestScoreBar />)
+  const scorebar = container.querySelector('.scorebar-div')
+
+  expect(scorebar).toHaveClass('scorebar-div-dropdown-open')
 
   const checkbox = document.querySelector('#red1-correct')
   fireEvent.click(checkbox)
@@ -95,4 +100,14 @@ test('reopens phone buzzing after the host resolves a correct or error action', 
   expect(scoreBarProps.handleClear).toHaveBeenCalledTimes(1)
   expect(scoreBarProps.onActionResolved).toHaveBeenCalledTimes(1)
   expect(scoreBarProps.handleCheckboxChange).toHaveBeenCalledTimes(1)
+  expect(scoreBarProps.onTeamAction).toHaveBeenCalledWith('red')
+  expect(scorebar).not.toHaveClass('scorebar-div-dropdown-open')
+})
+
+test('identifies yellow-side quizzer actions', () => {
+  render(<TestScoreBar shownQuizzer='yellow1' />)
+
+  fireEvent.click(document.querySelector('#yellow1-correct'))
+
+  expect(scoreBarProps.onTeamAction).toHaveBeenCalledWith('yellow')
 })

@@ -38,6 +38,15 @@ test('can stop phone buzzers while the host is connecting', () => {
   expect(buzzer.stop).toHaveBeenCalledTimes(1)
 })
 
+test('hides technical details from host connection errors', () => {
+  const technicalMessage = 'could not connect to peer peer-1 after exchanging SDP; configure TURN via turnConfig or rtcConfig.iceServers'
+  const buzzer = createBuzzer({ status: 'live', error: technicalMessage })
+  render(<QuizBuzzerHost buzzer={buzzer} />)
+
+  expect(screen.getByRole('alert')).toHaveTextContent('We encountered an error. Please try again later.')
+  expect(screen.queryByText(technicalMessage)).not.toBeInTheDocument()
+})
+
 test('shows the share link, connected seats, and accepted winner', () => {
   const buzzer = createBuzzer({
     status: 'live',

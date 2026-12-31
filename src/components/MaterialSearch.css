@@ -40,7 +40,7 @@
 
 .material-search-result {
     background-color: rgb(236, 240, 244);
-    padding: 3px 5px;
+    padding: 10px 15px;
     border-radius: 3px;
 }
 
@@ -103,6 +103,10 @@
         );
         -webkit-backdrop-filter: blur(12px);
         backdrop-filter: blur(12px);
+    }
+
+    .scorekeep-div[data-mobile-view='tools'] .material-search-controls + .material-search-result {
+        margin-top: calc(var(--scorekeep-mobile-sticky-fade) - 5px);
     }
 
     .scorekeep-div[data-mobile-view='tools'] .material-search-result-text {
