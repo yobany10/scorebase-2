@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { createQuizBuzzerCredentials, createQuizBuzzerInvite } from './quizBuzzerInvite'
+import { reportBuzzerConnectionError } from './quizBuzzerErrors'
 import {
   acceptBuzzerBuzz,
   claimBuzzerSeat,
@@ -144,8 +145,9 @@ export const useQuizBuzzerHost = ({ roster, onBuzz }) => {
           }))
         },
         onError: error => {
+          const userMessage = reportBuzzerConnectionError('Unable to maintain the quiz buzzer host connection.', error)
           if (isMountedRef.current) {
-            setConnection(current => ({ ...current, error: error.message || 'The buzzer room reported a connection problem.' }))
+            setConnection(current => ({ ...current, error: userMessage }))
           }
         }
       })
@@ -164,12 +166,12 @@ export const useQuizBuzzerHost = ({ roster, onBuzz }) => {
         connectedPeers: []
       })
     } catch (error) {
-      console.error('Unable to start Trystero phone buzzers.', error)
+      const userMessage = reportBuzzerConnectionError('Unable to start phone buzzers.', error)
       if (isMountedRef.current) {
         setConnection(current => ({
           ...current,
           status: 'error',
-          error: error.message || 'Unable to start phone buzzers.'
+          error: userMessage
         }))
       }
     }
